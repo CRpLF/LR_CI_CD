@@ -4,11 +4,11 @@ from .car import Car
 class TestCase(unittest.TestCase):
     def setUp(self):
         self.car = Car(model="BMW X5", fuel_capacity=80)
-
     def tearDown(self):
         pass
 
     def test_drive(self):
+        self.car.refuel_car(80)
         self.car.drive(20)
         self.assertRaises(ValueError, lambda: self.car.drive(80000))
 
